@@ -65,6 +65,30 @@ class TestTiming(unittest.TestCase):
         self.assertIsNone(lost["ttft_abs_ms_p99"])
         self.assertIn("process_timeout=2", lost["failures"])
 
+    def test_python_timeout_uses_terminal_exception(self):
+        trace = ("Traceback (most recent call last):\n"
+                 "    req, traces=traces, timeout=real_timeout\n")
+        for terminal, timeout in [
+            ("aiohttp.client_exceptions.ClientConnectorError: Connection refused", False),
+            ("ConnectionResetError: Connection reset by peer", False),
+            ("OSError: Too many open files", False),
+            ("TimeoutError", True),
+            ("aiohttp.client_exceptions.ConnectionTimeoutError: Connection failed", True),
+        ]:
+            for missing in (False, True):
+                with self.subTest(terminal=terminal, missing=missing):
+                    raw = synthetic(1)
+                    raw["cfg"]["client"] = "python"
+                    raw["client"]["rows"][1]["error"] = trace + terminal + "\n"
+                    if missing:
+                        raw["server"].pop(0)
+                    result = summarize([raw])
+                    reason = "timeout" if timeout else ("missing" if missing else "request")
+                    self.assertEqual(result["failures"], reason + "=1")
+                    self.assertEqual(result["timeouts"], int(timeout))
+                    self.assertEqual(result["failed"], 1)
+                    self.assertEqual(result["ttft_n"], 0)
+
     def test_reject_invalid_matches(self):
         raw = synthetic()
         for edit, counts in [

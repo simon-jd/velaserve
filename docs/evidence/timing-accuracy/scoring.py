@@ -17,12 +17,19 @@ def index(rows, n):
     return table
 
 
+def is_timeout(error):
+    # The Python backend returns a traceback. Even a refused connection
+    # can include a source line passing timeout=real_timeout to aiohttp.
+    terminal = error.rstrip().rsplit("\n", 1)[-1]
+    if terminal.partition(":")[0].endswith("TimeoutError"):
+        return True
+    message = terminal.lower()
+    if "timed out" in message or "deadline exceeded" in message:
+        return True
+    return not error.startswith("Traceback ") and "timeout" in message
+
+
 def check(c, s, split):
-    errors = (c.get("error", "") + " " + s.get("error", "")).lower()
-    if any(word in errors for word in ("timeout", "timed out", "deadline exceeded")):
-        return "timeout"
-    if errors.strip():
-        return "request"
     if c["text"] != "abcdefgh" or c["tokens"] != 8 or len(c["itl"]) != 7 or len(s["events"]) != 8:
         return "payload"
     if not all(math.isfinite(x) and x >= 0 for x in [c["ttft"], *c["itl"]]):
@@ -79,11 +86,13 @@ def reconcile(raw, functional=False):
     def reason(i):
         if len(clients[i]) > 1 or len(servers[i]) > 1:
             return "duplicate"
+        errors = [r["error"] for r in clients[i] + servers[i] if r.get("error", "").strip()]
+        if any(is_timeout(error) for error in errors):
+            return "timeout"
         if not clients[i] or not servers[i]:
-            error = " ".join(r.get("error", "") for r in clients[i] + servers[i]).lower()
-            if any(word in error for word in ("timeout", "timed out", "deadline exceeded")):
-                return "timeout"
             return "missing"
+        if errors:
+            return "request"
         return check(clients[i][0], servers[i][0], cfg["split"])
 
     warm = reason(-1)
