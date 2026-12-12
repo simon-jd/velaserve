@@ -1,0 +1,17 @@
+[package]
+name = "timing-chat"
+edition = "2024"
+version = "0.1.0"
+
+# Only the HTTP chat path. Seed Cargo.lock from the pinned upstream workspace.
+[dependencies]
+futures = "0.3.31"
+libc = "0.2"
+mimalloc = "0.1.52"
+reqwest = { version = "0.12.8", default-features = false, features = ["stream", "json", "http2"] }
+serde = { version = "1.0.228", features = ["derive", "rc"] }
+serde_json = { version = "1.0.145", features = ["preserve_order", "raw_value"] }
+tokio = { version = "1.47.1", features = ["macros", "rt-multi-thread", "time", "net"] }
+
+[profile.release]
+lto = "thin"
