@@ -12,3 +12,7 @@ dist/
 terraform.tfvars
 benchmarks/raw/**
 !benchmarks/raw/.gitkeep
+/docs/evidence/timing-accuracy/__pycache__/
+/docs/evidence/timing-accuracy/runs/
+/docs/evidence/timing-accuracy/summary/
+/docs/evidence/timing-accuracy/target/

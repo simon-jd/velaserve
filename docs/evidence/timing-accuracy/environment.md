@@ -87,3 +87,11 @@ Git. The collector writes `summary/windows.csv` for the window audit,
 the paired distributions and decisions. Preserve those three tables with
 the conclusions. To regenerate them from the archives, use the final
 collector command on the original window log and the same protocol revision.
+
+For the concurrency view, run the following with the paired CSV. Each
+range spans the available cell estimates at one width for one client.
+The verdicts come directly from the two-round checks in the collector.
+
+```sh
+"$LITE" "$PY" -B report.py "$TIMING_DATA/summary/cells.csv"
+```

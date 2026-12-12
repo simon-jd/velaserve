@@ -8,6 +8,14 @@ Fan-out-aware scheduling research for agentic vLLM serving, built as an evidence
 
 No production placement or source-pressure mechanism has been implemented. Stage 1 freezes the question, upstream baselines, workload, evidence format, offline oracle, local simulator, recorder, statistics, Kubernetes harness, and operator-reviewed AWS handoff. A real-GPU Z0 result decides whether this project proceeds to placement coordination, narrows to source-pressure control, or stops with a negative result.
 
+## Streaming timing accuracy
+
+How far do Go, Python and Rust client timestamps drift from a scripted
+server's actual writes as more streams run concurrently? See the
+[CPU experiment and error table](docs/evidence/timing-accuracy/README.md),
+[upstream coverage](docs/evidence/timing-accuracy/upstream.md) and
+[reproduction steps](docs/evidence/timing-accuracy/environment.md).
+
 ## Results
 
 These results come from a separate cloud test run. The workload, environment, denominators and limitations below belong to that run; local regression checks for this checkout are separate.
