@@ -10,8 +10,11 @@ No production placement or source-pressure mechanism has been implemented. Stage
 
 ## Streaming timing accuracy
 
-How far do Go, Python and Rust client timestamps drift from a scripted
-server's actual writes as more streams run concurrently? See the
+On CPU loopback, all three chat clients stayed within 1 ms of server
+writes at p99 for both first-token and inter-token timing with one stream.
+At 2,048 synchronized streams, both errors exceeded 1 ms in all 12 Go and
+all 12 Python configurations. Rust exceeded the band in 6 of 12 for
+first-token timing and 8 of 12 for inter-token timing. See the
 [CPU experiment and error table](docs/evidence/timing-accuracy/README.md),
 [upstream coverage](docs/evidence/timing-accuracy/upstream.md) and
 [reproduction steps](docs/evidence/timing-accuracy/environment.md).
