@@ -23,6 +23,11 @@ Do not compare these results with whole-host runs or model inference times.
 
 ## Build and validate
 
+To reproduce the published measurements, use a checkout of
+[`ac369c1`](https://github.com/simon-jd/velaserve/tree/ac369c1f20b32e1f44f3475db2c99e8aa3430d3a)
+with Go 1.26.10. The repository updated its build dependencies after the
+runs. The [summary tables](summary/) can be read with the current checkout.
+
 Run from this directory. Set `TIMING_DATA` to an absolute path outside
 the repository for this experiment, with an anonymous vLLM checkout at
 `$TIMING_DATA/vllm` containing the pinned commit. For a fresh checkout
