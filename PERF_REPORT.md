@@ -51,4 +51,8 @@ go test ./internal/openai -run '^$' -bench BenchmarkStreamRetention -benchmem
 VELASERVE_ALLOW_NO_DOCKER=1 VELASERVE_SKIP_DOCKER=1 bash scripts/verify-stage1.sh
 ~~~
 
-The Docker daemon was unavailable on the Mac. The last command uses the same non-container checks as the stage-one CI job. The local simulation and failure tests do not establish GPU behavior.
+The Mac run used the same non-container checks as the stage-one CI job because Docker was unavailable there. [CI passed all seven jobs](https://github.com/simon-jd/velaserve/actions/runs/50541879025).
+
+A separate [Arm B smoke test](docs/evidence/stream-parser/kind-smoke.txt) passed on Ubuntu 26.04.1, Go 1.27.3 and revision `76023743ac18032b481fbb6a950099c487294229`. It booted three Kind nodes, eight simulator replicas and the pinned router. The Envoy Gateway returned a complete SSE stream, the Go integration test passed and the scheduler logged an observation. The cluster name, Docker network, image names, kubeconfig and loopback port were isolated for the run. All three test nodes were removed afterward. These are simulator checks. They do not establish GPU behavior.
+
+To repeat the smoke test on an unused Docker host with kubectl and the repository prerequisites, run `bash hack/kind-up.sh arm-b` and then `bash hack/kind-down.sh` to remove the test cluster.

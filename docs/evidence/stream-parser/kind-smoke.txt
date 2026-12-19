@@ -1,0 +1,9 @@
+helm=v3.21.4+g813176c
+kind=kind v0.32.0 go1.26.3 linux/amd64
+llm-d-router=ab723b898f8598ab6631e9848a4cf28accd9b9ea
+llm-d=3243fcf1191348b55c7811267a98117f8b7a6910
+ok  	github.com/simon-jd/velaserve/tests/integration	0.353s
+deployment "velaserve-simfleet" successfully rolled out
+deployment "velaserve-epp" successfully rolled out
+ok  	github.com/simon-jd/velaserve/tests/integration	0.012s
+Kind smoke passed through Envoy Gateway: http://127.0.0.1:41891/v1/chat/completions (arm-b)
