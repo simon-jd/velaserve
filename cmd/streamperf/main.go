@@ -25,7 +25,7 @@ import (
 )
 
 const concurrency = 32
-const streams = 2048
+const streams = 16384
 const frames = 256
 
 type sample struct {
@@ -177,6 +177,19 @@ func main() {
 	if f != nil {
 		pprof.StopCPUProfile()
 		if err := f.Close(); err != nil {
+			panic(err)
+		}
+	}
+	if *profile != "" {
+		runtime.GC()
+		mem, err := os.Create(*profile + ".alloc")
+		if err != nil {
+			panic(err)
+		}
+		if err = pprof.Lookup("allocs").WriteTo(mem, 0); err != nil {
+			panic(err)
+		}
+		if err = mem.Close(); err != nil {
 			panic(err)
 		}
 	}

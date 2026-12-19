@@ -19,6 +19,7 @@ for rev in "$base" "$candidate";do
     profile="$out/$rev-$mode.cpu"
     "$root/run" -mode "$mode" -cpu "$profile" -sha "$rev" >>"$out/profiles.jsonl"
     go tool pprof -top -cum -nodecount=40 "$root/run" "$profile" >"$profile.txt"
+    go tool pprof -top -alloc_space -nodecount=40 "$root/run" "$profile.alloc" >"$profile.alloc.txt"
   done
 done
 for pair in {1..6}; do
