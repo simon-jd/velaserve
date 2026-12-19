@@ -2,13 +2,14 @@
 # Run from the repository root. Profile passes never enter the sample.
 set -euo pipefail
 base=a281279eae3255d8837c1bd09905ab710c07262e
-candidate=${1:-$(git rev-parse HEAD)}
-out=${2:-stream-results}
+middle=5b35723de1a90a331300d6e91bcc842d84c6a7cb
+candidate=915c10f4056ad898a1fa8636794098562be384dc
+out=${1:-stream-results}
 export GOMAXPROCS=6
 mkdir "$out"
 temp=$(mktemp -d)
 trap 'rm -rf "$temp"' EXIT
-for rev in "$base" "$candidate";do
+for rev in "$base" "$middle" "$candidate";do
   git rev-parse --verify "$rev^{commit}" >/dev/null
   root="$temp/$rev"
   mkdir -p "$root/cmd"
@@ -22,11 +23,12 @@ for rev in "$base" "$candidate";do
     go tool pprof -top -alloc_space -nodecount=40 "$root/run" "$profile.alloc" >"$profile.alloc.txt"
   done
 done
-for pair in {1..6}; do
-  arms=("$base" "$candidate")
-  if (( pair%2 == 0 )); then arms=("$candidate" "$base"); fi
+# Balance time trends. Every arm occupies every position twice.
+revs=("$base" "$middle" "$candidate")
+for order in "0 1 2" "2 1 0" "1 2 0" "0 2 1" "2 0 1" "1 0 2"; do
   for mode in memory http large; do
-    for rev in "${arms[@]}";do
+    for index in $order; do
+      rev=${revs[index]}
       "$temp/$rev/run" -mode "$mode" -sha "$rev" >>"$out/runs.jsonl"
     done
   done
