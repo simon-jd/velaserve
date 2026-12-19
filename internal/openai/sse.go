@@ -47,7 +47,14 @@ func (wallClock) Now() time.Time { return time.Now().UTC() }
 // ReadStream consumes a complete Server-Sent Events response. A role-only
 // delta is deliberately not counted as a token; TTFT begins at the first
 // content, legacy text, or tool-call delta.
-func ReadStream(reader io.Reader, options StreamOptions) (result StreamResult, err error) {
+func ReadStream(reader io.Reader, options StreamOptions) (StreamResult, error) {
+	if options.DiscardText {
+		return readStream[presence](reader, options)
+	}
+	return readStream[string](reader, options)
+}
+
+func readStream[T ~string](reader io.Reader, options StreamOptions) (result StreamResult, err error) {
 	if reader == nil {
 		return StreamResult{}, fmt.Errorf("stream reader is required")
 	}
@@ -93,8 +100,13 @@ func ReadStream(reader io.Reader, options StreamOptions) (result StreamResult, e
 			return true, nil
 		}
 
-		var frame streamFrame
+		var frame wireFrame[T]
 		if err := json.Unmarshal(payload, &frame); err != nil {
+			// Reproduce the original typed diagnostics, including field paths.
+			var original streamFrame
+			if e := json.Unmarshal(payload, &original); e != nil {
+				err = e
+			}
 			return false, fmt.Errorf("decode OpenAI stream event: %w", err)
 		}
 		if frame.Error != nil {
@@ -130,13 +142,13 @@ func ReadStream(reader io.Reader, options StreamOptions) (result StreamResult, e
 		for _, choice := range frame.Choices {
 			if choice.Delta.Content != "" {
 				if !options.DiscardText {
-					text.WriteString(choice.Delta.Content)
+					text.WriteString(string(choice.Delta.Content))
 				}
 				semanticDelta = true
 			}
 			if choice.Text != "" {
 				if !options.DiscardText {
-					text.WriteString(choice.Text)
+					text.WriteString(string(choice.Text))
 				}
 				semanticDelta = true
 			}
@@ -200,17 +212,39 @@ func ReadStream(reader io.Reader, options StreamOptions) (result StreamResult, e
 	return result, fmt.Errorf("OpenAI stream ended before [DONE]")
 }
 
-type streamFrame struct {
+// presence discards string bytes after encoding/json validates the entire
+// token. A nonempty escaped string always decodes to at least one rune.
+// null leaves an existing field unchanged, as it does for a Go string.
+type presence string
+
+func (p *presence) UnmarshalJSON(raw []byte) error {
+	if raw[0] == '"' {
+		if len(raw) == 2 {
+			*p = ""
+		} else {
+			*p = "+"
+		}
+		return nil
+	}
+	if bytes.Equal(raw, []byte("null")) {
+		return nil
+	}
+	return fmt.Errorf("expected a string or null")
+}
+
+type streamFrame wireFrame[string]
+
+type wireFrame[T ~string] struct {
 	Error *struct {
 		Message string `json:"message"`
 	} `json:"error"`
 	Choices []struct {
 		Delta struct {
 			Role      string            `json:"role"`
-			Content   string            `json:"content"`
+			Content   T                 `json:"content"`
 			ToolCalls []json.RawMessage `json:"tool_calls"`
 		} `json:"delta"`
-		Text string `json:"text"`
+		Text T `json:"text"`
 	} `json:"choices"`
 	Usage *struct {
 		PromptTokens        uint64          `json:"prompt_tokens"`
