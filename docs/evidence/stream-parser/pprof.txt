@@ -1,0 +1,702 @@
+5b35723de1a90a331300d6e91bcc842d84c6a7cb-http.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 1684.50MB, 96.11% of 1752.63MB total
+Dropped 102 nodes (cum <= 8.76MB)
+      flat  flat%   sum%        cum   cum%
+ 1083.46MB 61.82% 61.82%  1640.50MB 93.60%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+  346.03MB 19.74% 81.56%   346.03MB 19.74%  reflect.growslice
+  206.01MB 11.75% 93.32%   557.05MB 31.78%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+   20.01MB  1.14% 94.46%    20.01MB  1.14%  net/textproto.readMIMEHeader
+       9MB  0.51% 94.97%        9MB  0.51%  net/textproto.MIMEHeader.Set (inline)
+       5MB  0.29% 95.26%    21.01MB  1.20%  net/http.readRequestLimit
+       5MB  0.29% 95.54%    10.50MB   0.6%  net/http.(*persistConn).roundTrip
+       3MB  0.17% 95.71%    27.51MB  1.57%  net/http.(*conn).readRequest
+       3MB  0.17% 95.88%       14MB   0.8%  net/http.(*persistConn).readLoop
+    1.50MB 0.086% 95.97%    25.50MB  1.46%  net/http.(*Transport).roundTrip
+    1.50MB 0.086% 96.06%  1684.02MB 96.09%  main.main.func2.1
+       1MB 0.057% 96.11%    34.51MB  1.97%  net/http.send
+         0     0% 96.11%   351.04MB 20.03%  encoding/json.Unmarshal (inline)
+         0     0% 96.11%   351.04MB 20.03%  encoding/json/v2.Unmarshal
+         0     0% 96.11%   349.04MB 19.92%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 96.11%   351.04MB 20.03%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 96.11%   351.04MB 20.03%  encoding/json/v2.unmarshalDecode
+         0     0% 96.11%  1640.50MB 93.60%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0% 96.11%       14MB   0.8%  main.main.func1
+         0     0% 96.11%    35.01MB  2.00%  net/http.(*Client).Do (inline)
+         0     0% 96.11%    41.01MB  2.34%  net/http.(*Client).Get
+         0     0% 96.11%    35.01MB  2.00%  net/http.(*Client).do
+         0     0% 96.11%    34.51MB  1.97%  net/http.(*Client).send
+         0     0% 96.11%    25.50MB  1.46%  net/http.(*Transport).RoundTrip
+         0     0% 96.11%    42.01MB  2.40%  net/http.(*conn).serve
+         0     0% 96.11%       10MB  0.57%  net/http.(*persistConn).readResponse
+         0     0% 96.11%        9MB  0.51%  net/http.(*response).Write
+         0     0% 96.11%        9MB  0.51%  net/http.(*response).write
+         0     0% 96.11%       14MB   0.8%  net/http.HandlerFunc.ServeHTTP
+         0     0% 96.11%        9MB  0.51%  net/http.Header.Set (inline)
+         0     0% 96.11%       10MB  0.57%  net/http.ReadResponse
+         0     0% 96.11%       14MB   0.8%  net/http.serverHandler.ServeHTTP
+         0     0% 96.11%   346.03MB 19.74%  reflect.Value.Grow
+         0     0% 96.11%   346.03MB 19.74%  reflect.Value.grow
+
+5b35723de1a90a331300d6e91bcc842d84c6a7cb-http.cpu.txt
+Type: cpu
+Duration: 1.91s, Total samples = 8.75s (458.51%)
+Showing nodes accounting for 5.61s, 64.11% of 8.75s total
+Dropped 192 nodes (cum <= 0.04s)
+Showing top 40 nodes out of 127
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      5.26s 60.11%  internal/poll.ignoringEINTRIO (inline)
+         0     0%     0%      5.26s 60.11%  syscall.syscall
+         0     0%     0%      5.26s 60.11%  syscall.syscalln
+     5.24s 59.89% 59.89%      5.25s 60.00%  syscall.rawsyscalln
+         0     0% 59.89%      4.34s 49.60%  bufio.(*Writer).Flush
+         0     0% 59.89%      4.34s 49.60%  internal/poll.(*FD).Write
+         0     0% 59.89%      4.34s 49.60%  net.(*conn).Write
+         0     0% 59.89%      4.34s 49.60%  net.(*netFD).Write
+         0     0% 59.89%      4.34s 49.60%  syscall.Write (inline)
+         0     0% 59.89%      4.34s 49.60%  syscall.write
+         0     0% 59.89%      3.07s 35.09%  main.main.func2.1
+         0     0% 59.89%      3.05s 34.86%  net/http.(*persistConn).writeLoop
+         0     0% 59.89%      3.03s 34.63%  net/http.persistConnWriter.Write
+         0     0% 59.89%      3.02s 34.51%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+     0.03s  0.34% 60.23%      3.02s 34.51%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+     0.01s  0.11% 60.34%      2.27s 25.94%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+         0     0% 60.34%      2.12s 24.23%  encoding/json.Unmarshal (inline)
+         0     0% 60.34%      2.12s 24.23%  encoding/json/v2.Unmarshal
+     0.01s  0.11% 60.46%      2.02s 23.09%  encoding/json/v2.unmarshalDecode
+     0.12s  1.37% 61.83%      1.59s 18.17%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 61.83%      1.49s 17.03%  net/http.(*conn).serve
+         0     0% 61.83%      1.31s 14.97%  net/http.checkConnErrorWriter.Write
+         0     0% 61.83%      1.23s 14.06%  main.main.func1
+         0     0% 61.83%      1.23s 14.06%  net/http.HandlerFunc.ServeHTTP
+         0     0% 61.83%      1.23s 14.06%  net/http.serverHandler.ServeHTTP
+         0     0% 61.83%      1.22s 13.94%  net/http.(*chunkWriter).flush
+         0     0% 61.83%      1.22s 13.94%  net/http.(*response).Flush
+         0     0% 61.83%      1.22s 13.94%  net/http.(*response).FlushError
+         0     0% 61.83%      0.92s 10.51%  internal/poll.(*FD).Read
+         0     0% 61.83%      0.92s 10.51%  net.(*conn).Read
+         0     0% 61.83%      0.92s 10.51%  net.(*netFD).Read
+         0     0% 61.83%      0.92s 10.51%  syscall.Read (inline)
+         0     0% 61.83%      0.92s 10.51%  syscall.read
+     0.02s  0.23% 62.06%      0.82s  9.37%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 62.06%      0.79s  9.03%  net/http.(*persistConn).Read
+     0.16s  1.83% 63.89%      0.71s  8.11%  encoding/json/jsontext.(*decoderState).consumeValue
+     0.02s  0.23% 64.11%      0.69s  7.89%  bufio.(*Scanner).Scan
+         0     0% 64.11%      0.64s  7.31%  net/http.(*body).Read
+         0     0% 64.11%      0.64s  7.31%  net/http.(*body).readLocked
+         0     0% 64.11%      0.64s  7.31%  net/http.(*bodyEOFSignal).Read
+
+5b35723de1a90a331300d6e91bcc842d84c6a7cb-large.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 1924.18MB, 99.46% of 1934.60MB total
+Dropped 49 nodes (cum <= 9.67MB)
+      flat  flat%   sum%        cum   cum%
+ 1176.23MB 60.80% 60.80%  1730.28MB 89.44%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+  345.53MB 17.86% 78.66%   345.53MB 17.86%  reflect.growslice
+  204.01MB 10.55% 89.21%   554.05MB 28.64%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+   81.40MB  4.21% 93.41%    81.40MB  4.21%  bytes.growSlice
+   44.71MB  2.31% 95.72%    44.71MB  2.31%  internal/bytealg.MakeNoZero
+   41.19MB  2.13% 97.85%    41.19MB  2.13%  bytes.Clone (inline)
+   31.12MB  1.61% 99.46%   199.91MB 10.33%  main.input
+         0     0% 99.46%    81.40MB  4.21%  bytes.(*Buffer).Write
+         0     0% 99.46%    81.40MB  4.21%  bytes.(*Buffer).grow
+         0     0% 99.46%    42.19MB  2.18%  encoding/json.Marshal (inline)
+         0     0% 99.46%   350.04MB 18.09%  encoding/json.Unmarshal (inline)
+         0     0% 99.46%    42.19MB  2.18%  encoding/json/v2.Marshal
+         0     0% 99.46%   350.04MB 18.09%  encoding/json/v2.Unmarshal
+         0     0% 99.46%   346.03MB 17.89%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 99.46%   350.04MB 18.09%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.46%   350.04MB 18.09%  encoding/json/v2.unmarshalDecode
+         0     0% 99.46%    81.90MB  4.23%  fmt.Fprintf
+         0     0% 99.46%  1730.28MB 89.44%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0% 99.46%   200.48MB 10.36%  main.main
+         0     0% 99.46%  1731.78MB 89.52%  main.main.func2.1
+         0     0% 99.46%   345.53MB 17.86%  reflect.Value.Grow
+         0     0% 99.46%   345.53MB 17.86%  reflect.Value.grow
+         0     0% 99.46%   200.48MB 10.36%  runtime.main
+         0     0% 99.46%    44.71MB  2.31%  strings.(*Builder).Grow
+         0     0% 99.46%    44.71MB  2.31%  strings.(*Builder).grow
+         0     0% 99.46%    44.71MB  2.31%  strings.Repeat
+
+5b35723de1a90a331300d6e91bcc842d84c6a7cb-large.cpu.txt
+Type: cpu
+Duration: 4.96s, Total samples = 22.98s (463.60%)
+Showing nodes accounting for 19.95s, 86.81% of 22.98s total
+Dropped 157 nodes (cum <= 0.11s)
+Showing top 40 nodes out of 63
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     21.98s 95.65%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+     0.06s  0.26%  0.26%     21.98s 95.65%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+         0     0%  0.26%     21.98s 95.65%  main.main.func2.1
+     0.03s  0.13%  0.39%     20.76s 90.34%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+         0     0%  0.39%     19.85s 86.38%  encoding/json.Unmarshal (inline)
+     0.02s 0.087%  0.48%     19.85s 86.38%  encoding/json/v2.Unmarshal
+         0     0%  0.48%     19.65s 85.51%  encoding/json/v2.unmarshalDecode
+     0.26s  1.13%  1.61%     17.11s 74.46%  encoding/json/jsontext.(*decoderState).consumeValue
+    16.28s 70.84% 72.45%     16.40s 71.37%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)
+     0.21s  0.91% 73.37%     11.08s 48.22%  encoding/json/v2.makeStructArshaler.func3
+     0.01s 0.044% 73.41%      9.65s 41.99%  encoding/json/v2.makeSliceArshaler.func3
+     0.19s  0.83% 74.24%      8.91s 38.77%  encoding/json/jsontext.(*decoderState).ReadValue
+     0.01s 0.044% 74.28%      8.50s 36.99%  encoding/json/jsontext.(*decoderState).CheckNextValue
+     0.12s  0.52% 74.80%      8.46s 36.81%  encoding/json/jsontext.(*decoderState).consumeObject
+     0.02s 0.087% 74.89%      8.35s 36.34%  encoding/json/v2.makeMethodArshaler.func6
+         0     0% 74.89%      8.25s 35.90%  encoding/json/jsontext.(*Decoder).ReadValue (inline)
+     0.01s 0.044% 74.93%      8.08s 35.16%  encoding/json/jsontext.(*decoderState).consumeArray
+     0.02s 0.087% 75.02%      0.81s  3.52%  bufio.(*Scanner).Scan
+     0.72s  3.13% 78.15%      0.72s  3.13%  runtime.memmove
+     0.11s  0.48% 78.63%      0.63s  2.74%  runtime.mapaccess1_faststr
+         0     0% 78.63%      0.62s  2.70%  runtime.systemstack
+     0.04s  0.17% 78.81%      0.57s  2.48%  encoding/json/v2.(*structFields).lookupByFoldedName
+         0     0% 78.81%      0.54s  2.35%  runtime.(*mheap).alloc.func1
+     0.04s  0.17% 78.98%      0.52s  2.26%  encoding/json/jsontext.(*Decoder).SkipValue
+         0     0% 78.98%      0.52s  2.26%  runtime.(*mheap).allocSpan
+     0.07s   0.3% 79.29%      0.52s  2.26%  runtime.mapaccess2_faststr
+     0.06s  0.26% 79.55%      0.48s  2.09%  encoding/json/jsontext.(*decoderState).SkipValue
+     0.48s  2.09% 81.64%      0.48s  2.09%  runtime.madvise
+         0     0% 81.64%      0.48s  2.09%  runtime.sysUsed (inline)
+         0     0% 81.64%      0.48s  2.09%  runtime.sysUsedOS (inline)
+         0     0% 81.64%      0.45s  1.96%  bytes.(*Reader).Read
+     0.33s  1.44% 83.07%      0.44s  1.91%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     0.28s  1.22% 84.29%      0.44s  1.91%  unicode/utf8.Valid
+     0.43s  1.87% 86.16%      0.43s  1.87%  encoding/json/internal/jsonwire.ConsumeWhitespace (inline)
+     0.12s  0.52% 86.68%      0.38s  1.65%  encoding/json/jsontext.(*decoderState).PeekKind
+     0.02s 0.087% 86.77%      0.33s  1.44%  bufio.ScanLines
+         0     0% 86.77%      0.32s  1.39%  github.com/simon-jd/velaserve/internal/openai.wallClock.Now
+     0.01s 0.044% 86.81%      0.32s  1.39%  runtime.newstack
+         0     0% 86.81%      0.32s  1.39%  time.Now
+         0     0% 86.81%      0.32s  1.39%  time.now
+
+5b35723de1a90a331300d6e91bcc842d84c6a7cb-memory.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 1606.10MB, 99.15% of 1619.81MB total
+Dropped 50 nodes (cum <= 8.10MB)
+      flat  flat%   sum%        cum   cum%
+ 1069.06MB 66.00% 66.00%  1608.10MB 99.28%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+  340.53MB 21.02% 87.02%   340.53MB 21.02%  reflect.growslice
+  196.01MB 12.10% 99.12%   539.04MB 33.28%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+    0.50MB 0.031% 99.15%  1609.60MB 99.37%  main.main.func2.1
+         0     0% 99.15%   343.03MB 21.18%  encoding/json.Unmarshal (inline)
+         0     0% 99.15%   343.03MB 21.18%  encoding/json/v2.Unmarshal
+         0     0% 99.15%   341.53MB 21.08%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 99.15%   342.53MB 21.15%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.15%   342.53MB 21.15%  encoding/json/v2.unmarshalDecode
+         0     0% 99.15%  1608.10MB 99.28%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0% 99.15%   340.53MB 21.02%  reflect.Value.Grow
+         0     0% 99.15%   340.53MB 21.02%  reflect.Value.grow
+
+5b35723de1a90a331300d6e91bcc842d84c6a7cb-memory.cpu.txt
+Type: cpu
+Duration: 1.38s, Total samples = 5.97s (432.91%)
+Showing nodes accounting for 3.54s, 59.30% of 5.97s total
+Dropped 111 nodes (cum <= 0.03s)
+Showing top 40 nodes out of 126
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      3.56s 59.63%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+     0.01s  0.17%  0.17%      3.56s 59.63%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+         0     0%  0.17%      3.56s 59.63%  main.main.func2.1
+     0.01s  0.17%  0.34%      3.45s 57.79%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+         0     0%  0.34%      3.17s 53.10%  encoding/json.Unmarshal (inline)
+         0     0%  0.34%      3.17s 53.10%  encoding/json/v2.Unmarshal
+         0     0%  0.34%      3.04s 50.92%  encoding/json/v2.unmarshalDecode
+     0.18s  3.02%  3.35%      2.29s 38.36%  encoding/json/v2.makeStructArshaler.func3
+         0     0%  3.35%      1.54s 25.80%  runtime.lock (partial-inline)
+     0.02s  0.34%  3.69%      1.54s 25.80%  runtime.lock2
+         0     0%  3.69%      1.54s 25.80%  runtime.lockWithRank (inline)
+         0     0%  3.69%      1.30s 21.78%  runtime.gopreempt_m (inline)
+     0.01s  0.17%  3.85%      1.30s 21.78%  runtime.goschedImpl
+         0     0%  3.85%      1.30s 21.78%  runtime.newstack
+         0     0%  3.85%      1.29s 21.61%  runtime.morestack
+     0.01s  0.17%  4.02%      1.26s 21.11%  encoding/json/v2.makeSliceArshaler.func3
+         0     0%  4.02%      1.11s 18.59%  runtime.osyield (inline)
+     1.11s 18.59% 22.61%      1.11s 18.59%  runtime.usleep
+         0     0% 22.61%      1.05s 17.59%  runtime.systemstack
+     0.01s  0.17% 22.78%      1.02s 17.09%  runtime.findRunnable
+         0     0% 22.78%      1.02s 17.09%  runtime.schedule
+     0.02s  0.34% 23.12%      0.95s 15.91%  runtime.gcstopm
+     0.25s  4.19% 27.30%      0.93s 15.58%  encoding/json/jsontext.(*decoderState).consumeValue
+         0     0% 27.30%      0.65s 10.89%  encoding/json/jsontext.(*decoderState).CheckNextValue
+     0.05s  0.84% 28.14%      0.58s  9.72%  encoding/json/jsontext.(*decoderState).consumeObject
+     0.10s  1.68% 29.82%      0.56s  9.38%  encoding/json/jsontext.(*decoderState).ReadValue
+     0.07s  1.17% 30.99%      0.53s  8.88%  runtime.mapaccess1_faststr
+         0     0% 30.99%      0.51s  8.54%  runtime.(*mheap).alloc.func1
+         0     0% 30.99%      0.47s  7.87%  runtime.(*mheap).allocSpan
+     0.06s  1.01% 31.99%      0.46s  7.71%  runtime.mapaccess2_faststr
+     0.39s  6.53% 38.53%      0.42s  7.04%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)
+     0.40s  6.70% 45.23%      0.40s  6.70%  runtime.madvise
+     0.28s  4.69% 49.92%      0.39s  6.53%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     0.01s  0.17% 50.08%      0.38s  6.37%  encoding/json/jsontext.(*Decoder).SkipValue
+         0     0% 50.08%      0.38s  6.37%  runtime.sysUsed (inline)
+         0     0% 50.08%      0.38s  6.37%  runtime.sysUsedOS (inline)
+     0.03s   0.5% 50.59%      0.37s  6.20%  encoding/json/jsontext.(*decoderState).SkipValue
+         0     0% 50.59%      0.35s  5.86%  runtime.procyield (inline)
+     0.35s  5.86% 56.45%      0.35s  5.86%  runtime.procyieldAsm
+     0.17s  2.85% 59.30%      0.34s  5.70%  encoding/json/jsontext.(*decoderState).PeekKind
+
+915c10f4056ad898a1fa8636794098562be384dc-http.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 776.82MB, 96.91% of 801.62MB total
+Dropped 66 nodes (cum <= 4.01MB)
+Showing top 40 nodes out of 51
+      flat  flat%   sum%        cum   cum%
+  351.53MB 43.85% 43.85%   351.53MB 43.85%  reflect.growslice
+  195.01MB 24.33% 68.18%   548.04MB 68.37%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+  142.56MB 17.78% 85.96%   690.60MB 86.15%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+   14.50MB  1.81% 87.77%    14.50MB  1.81%  net/textproto.readMIMEHeader
+      10MB  1.25% 89.02%       10MB  1.25%  net/textproto.MIMEHeader.Set (inline)
+       7MB  0.87% 89.89%        8MB     1%  net/http.(*Transport).getConn
+       6MB  0.75% 90.64%        6MB  0.75%  net/http.send.func1 (inline)
+       6MB  0.75% 91.39%        6MB  0.75%  net/http.newTransferWriter
+       6MB  0.75% 92.14%    10.50MB  1.31%  net/http.(*persistConn).roundTrip
+    5.71MB  0.71% 92.85%     5.71MB  0.71%  bytes.growSlice
+    5.50MB  0.69% 93.54%        7MB  0.87%  net/http.NewRequestWithContext
+    4.50MB  0.56% 94.10%     4.50MB  0.56%  net/http.Header.Clone (inline)
+    3.50MB  0.44% 94.53%    13.50MB  1.68%  net/http.readRequestLimit
+    3.50MB  0.44% 94.97%    21.01MB  2.62%  net/http.(*conn).readRequest
+    3.50MB  0.44% 95.41%       16MB  2.00%  net/http.(*persistConn).readLoop
+       3MB  0.37% 95.78%     5.50MB  0.69%  context.(*cancelCtx).propagateCancel
+       3MB  0.37% 96.16%       12MB  1.50%  net/http.ReadResponse
+       3MB  0.37% 96.53%     8.50MB  1.06%  context.withCancel (inline)
+       2MB  0.25% 96.78%   738.61MB 92.14%  main.main.func2.1
+    0.50MB 0.062% 96.84%    25.50MB  3.18%  net/http.(*Transport).roundTrip
+    0.50MB 0.062% 96.91%    35.51MB  4.43%  net/http.send
+         0     0% 96.91%     5.71MB  0.71%  bytes.(*Buffer).Write
+         0     0% 96.91%     5.71MB  0.71%  bytes.(*Buffer).grow
+         0     0% 96.91%     5.50MB  0.69%  context.WithCancelCause
+         0     0% 96.91%   353.03MB 44.04%  encoding/json.Unmarshal (inline)
+         0     0% 96.91%   353.03MB 44.04%  encoding/json/v2.Unmarshal
+         0     0% 96.91%   352.53MB 43.98%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 96.91%   353.03MB 44.04%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 96.91%   353.03MB 44.04%  encoding/json/v2.unmarshalDecode
+         0     0% 96.91%     5.71MB  0.71%  fmt.Fprintf
+         0     0% 96.91%   690.60MB 86.15%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0% 96.91%     6.21MB  0.77%  main.input
+         0     0% 96.91%        8MB     1%  main.main
+         0     0% 96.91%        9MB  1.12%  main.main.func1
+         0     0% 96.91%    38.01MB  4.74%  net/http.(*Client).Do (inline)
+         0     0% 96.91%    45.01MB  5.61%  net/http.(*Client).Get
+         0     0% 96.91%    38.01MB  4.74%  net/http.(*Client).do
+         0     0% 96.91%    37.01MB  4.62%  net/http.(*Client).send
+         0     0% 96.91%        6MB  0.75%  net/http.(*Request).write
+         0     0% 96.91%    25.50MB  3.18%  net/http.(*Transport).RoundTrip
+
+915c10f4056ad898a1fa8636794098562be384dc-http.cpu.txt
+Type: cpu
+Duration: 1.50s, Total samples = 7s (465.41%)
+Showing nodes accounting for 6.43s, 91.86% of 7s total
+Dropped 98 nodes (cum <= 0.04s)
+Showing top 40 nodes out of 77
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      6.42s 91.71%  internal/poll.ignoringEINTRIO (inline)
+     6.42s 91.71% 91.71%      6.42s 91.71%  syscall.rawsyscalln
+         0     0% 91.71%      6.42s 91.71%  syscall.syscall
+         0     0% 91.71%      6.42s 91.71%  syscall.syscalln
+         0     0% 91.71%      5.48s 78.29%  main.main.func2.1
+         0     0% 91.71%      5.46s 78.00%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0% 91.71%      5.46s 78.00%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+         0     0% 91.71%      5.28s 75.43%  internal/poll.(*FD).Read
+         0     0% 91.71%      5.28s 75.43%  net.(*conn).Read
+         0     0% 91.71%      5.28s 75.43%  net.(*netFD).Read
+         0     0% 91.71%      5.28s 75.43%  syscall.Read (inline)
+         0     0% 91.71%      5.28s 75.43%  syscall.read
+         0     0% 91.71%      5.23s 74.71%  net/http.(*persistConn).Read
+         0     0% 91.71%      5.17s 73.86%  bufio.(*Reader).Read
+         0     0% 91.71%      5.17s 73.86%  bufio.(*Scanner).Scan
+         0     0% 91.71%      5.17s 73.86%  net/http.(*body).Read
+         0     0% 91.71%      5.17s 73.86%  net/http.(*body).readLocked
+         0     0% 91.71%      5.17s 73.86%  net/http.(*bodyEOFSignal).Read
+         0     0% 91.71%      5.17s 73.86%  net/http.(*cancelTimerBody).Read
+         0     0% 91.71%      5.17s 73.86%  net/http/internal.(*chunkedReader).Read
+         0     0% 91.71%      1.14s 16.29%  bufio.(*Writer).Flush
+         0     0% 91.71%      1.14s 16.29%  internal/poll.(*FD).Write
+         0     0% 91.71%      1.14s 16.29%  net.(*conn).Write
+         0     0% 91.71%      1.14s 16.29%  net.(*netFD).Write
+         0     0% 91.71%      1.14s 16.29%  syscall.Write (inline)
+         0     0% 91.71%      1.14s 16.29%  syscall.write
+         0     0% 91.71%      0.89s 12.71%  net/http.(*conn).serve
+         0     0% 91.71%      0.83s 11.86%  main.main.func1
+         0     0% 91.71%      0.83s 11.86%  net/http.HandlerFunc.ServeHTTP
+         0     0% 91.71%      0.83s 11.86%  net/http.serverHandler.ServeHTTP
+         0     0% 91.71%      0.81s 11.57%  net/http.checkConnErrorWriter.Write
+         0     0% 91.71%      0.80s 11.43%  net/http.(*chunkWriter).flush
+         0     0% 91.71%      0.80s 11.43%  net/http.(*response).Flush
+         0     0% 91.71%      0.80s 11.43%  net/http.(*response).FlushError
+         0     0% 91.71%      0.33s  4.71%  net/http.(*persistConn).writeLoop
+         0     0% 91.71%      0.33s  4.71%  net/http.persistConnWriter.Write
+     0.01s  0.14% 91.86%      0.29s  4.14%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+         0     0% 91.86%      0.26s  3.71%  encoding/json.Unmarshal (inline)
+         0     0% 91.86%      0.26s  3.71%  encoding/json/v2.Unmarshal
+         0     0% 91.86%      0.24s  3.43%  encoding/json/v2.unmarshalDecode
+
+915c10f4056ad898a1fa8636794098562be384dc-large.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 1096.13MB, 99.29% of 1103.97MB total
+Dropped 35 nodes (cum <= 5.52MB)
+      flat  flat%   sum%        cum   cum%
+  319.02MB 28.90% 28.90%   319.02MB 28.90%  reflect.growslice
+     229MB 20.74% 49.64%   913.23MB 82.72%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+  210.01MB 19.02% 68.66%   531.54MB 48.15%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+  152.69MB 13.83% 82.50%   152.69MB 13.83%  bufio.(*Scanner).Scan
+   75.94MB  6.88% 89.37%    75.94MB  6.88%  bytes.growSlice
+   37.14MB  3.36% 92.74%   185.91MB 16.84%  main.input
+   36.17MB  3.28% 96.01%    36.17MB  3.28%  bytes.Clone (inline)
+   36.17MB  3.28% 99.29%    36.17MB  3.28%  internal/bytealg.MakeNoZero
+         0     0% 99.29%    75.94MB  6.88%  bytes.(*Buffer).Write
+         0     0% 99.29%    75.94MB  6.88%  bytes.(*Buffer).grow
+         0     0% 99.29%    36.67MB  3.32%  encoding/json.Marshal (inline)
+         0     0% 99.29%   321.53MB 29.12%  encoding/json.Unmarshal (inline)
+         0     0% 99.29%    36.67MB  3.32%  encoding/json/v2.Marshal
+         0     0% 99.29%   321.53MB 29.12%  encoding/json/v2.Unmarshal
+         0     0% 99.29%   320.03MB 28.99%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 99.29%   321.53MB 29.12%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.29%   321.53MB 29.12%  encoding/json/v2.unmarshalDecode
+         0     0% 99.29%    75.94MB  6.88%  fmt.Fprintf
+         0     0% 99.29%   913.23MB 82.72%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0% 99.29%   187.07MB 16.94%  main.main
+         0     0% 99.29%   913.23MB 82.72%  main.main.func2.1
+         0     0% 99.29%   319.02MB 28.90%  reflect.Value.Grow
+         0     0% 99.29%   319.02MB 28.90%  reflect.Value.grow
+         0     0% 99.29%   187.07MB 16.94%  runtime.main
+         0     0% 99.29%    36.17MB  3.28%  strings.(*Builder).Grow
+         0     0% 99.29%    36.17MB  3.28%  strings.(*Builder).grow
+         0     0% 99.29%    36.17MB  3.28%  strings.Repeat
+
+915c10f4056ad898a1fa8636794098562be384dc-large.cpu.txt
+Type: cpu
+Duration: 4.75s, Total samples = 21.95s (462.41%)
+Showing nodes accounting for 20.22s, 92.12% of 21.95s total
+Dropped 130 nodes (cum <= 0.11s)
+Showing top 40 nodes out of 62
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     21.12s 96.22%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+     0.03s  0.14%  0.14%     21.12s 96.22%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+         0     0%  0.14%     21.12s 96.22%  main.main.func2.1
+     0.02s 0.091%  0.23%     19.60s 89.29%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+         0     0%  0.23%     19.03s 86.70%  encoding/json.Unmarshal (inline)
+     0.01s 0.046%  0.27%     19.03s 86.70%  encoding/json/v2.Unmarshal
+     0.02s 0.091%  0.36%     18.93s 86.24%  encoding/json/v2.unmarshalDecode
+     0.34s  1.55%  1.91%     16.69s 76.04%  encoding/json/jsontext.(*decoderState).consumeValue
+    15.89s 72.39% 74.31%     15.93s 72.57%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)
+     0.12s  0.55% 74.85%     10.29s 46.88%  encoding/json/v2.makeStructArshaler.func3
+     0.04s  0.18% 75.03%      9.16s 41.73%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 75.03%      8.60s 39.18%  encoding/json/jsontext.(*decoderState).CheckNextValue
+     0.13s  0.59% 75.63%      8.55s 38.95%  encoding/json/jsontext.(*decoderState).consumeObject
+     0.27s  1.23% 76.86%      8.52s 38.82%  encoding/json/jsontext.(*decoderState).ReadValue
+         0     0% 76.86%      8.22s 37.45%  encoding/json/jsontext.(*decoderState).consumeArray
+     0.01s 0.046% 76.90%      7.83s 35.67%  encoding/json/v2.makeMethodArshaler.func6
+         0     0% 76.90%      7.75s 35.31%  encoding/json/jsontext.(*Decoder).ReadValue (inline)
+     0.04s  0.18% 77.08%      1.26s  5.74%  bufio.(*Scanner).Scan
+     0.84s  3.83% 80.91%      0.84s  3.83%  runtime.memmove
+         0     0% 80.91%      0.63s  2.87%  runtime.systemstack
+         0     0% 80.91%      0.57s  2.60%  runtime.(*mheap).alloc.func1
+         0     0% 80.91%      0.57s  2.60%  runtime.(*mheap).allocSpan
+     0.02s 0.091% 81.00%      0.56s  2.55%  bufio.ScanLines
+     0.02s 0.091% 81.09%      0.56s  2.55%  encoding/json/jsontext.(*Decoder).SkipValue
+         0     0% 81.09%      0.54s  2.46%  bytes.IndexByte (inline)
+         0     0% 81.09%      0.54s  2.46%  encoding/json/jsontext.(*decoderState).SkipValue
+     0.54s  2.46% 83.55%      0.54s  2.46%  internal/bytealg.IndexByteString
+     0.54s  2.46% 86.01%      0.54s  2.46%  runtime.madvise
+         0     0% 86.01%      0.54s  2.46%  runtime.sysUsed (inline)
+         0     0% 86.01%      0.54s  2.46%  runtime.sysUsedOS (inline)
+         0     0% 86.01%      0.52s  2.37%  encoding/json/v2.(*structFields).lookupByFoldedName
+     0.05s  0.23% 86.24%      0.45s  2.05%  runtime.mapaccess1_faststr
+         0     0% 86.24%      0.42s  1.91%  bytes.(*Reader).Read
+     0.07s  0.32% 86.56%      0.40s  1.82%  runtime.mapaccess2_faststr
+     0.37s  1.69% 88.25%      0.38s  1.73%  encoding/json/internal/jsonwire.ConsumeWhitespace (inline)
+     0.01s 0.046% 88.29%      0.36s  1.64%  encoding/json/v2.foldName (inline)
+     0.35s  1.59% 89.89%      0.35s  1.59%  encoding/json/v2.appendFoldedName
+     0.23s  1.05% 90.93%      0.33s  1.50%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     0.10s  0.46% 91.39%      0.30s  1.37%  encoding/json/jsontext.(*decoderState).PeekKind
+     0.16s  0.73% 92.12%      0.26s  1.18%  unicode/utf8.Valid
+
+915c10f4056ad898a1fa8636794098562be384dc-memory.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 655.05MB, 98.19% of 667.10MB total
+Dropped 37 nodes (cum <= 3.34MB)
+      flat  flat%   sum%        cum   cum%
+  321.52MB 48.20% 48.20%   321.52MB 48.20%  reflect.growslice
+  201.01MB 30.13% 78.33%   525.03MB 78.70%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+  132.52MB 19.86% 98.19%   657.55MB 98.57%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+         0     0% 98.19%   324.02MB 48.57%  encoding/json.Unmarshal (inline)
+         0     0% 98.19%   324.02MB 48.57%  encoding/json/v2.Unmarshal
+         0     0% 98.19%   321.52MB 48.20%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 98.19%   324.02MB 48.57%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 98.19%   324.02MB 48.57%  encoding/json/v2.unmarshalDecode
+         0     0% 98.19%   657.55MB 98.57%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0% 98.19%     4.88MB  0.73%  main.main
+         0     0% 98.19%   658.55MB 98.72%  main.main.func2.1
+         0     0% 98.19%   321.52MB 48.20%  reflect.Value.Grow
+         0     0% 98.19%   321.52MB 48.20%  reflect.Value.grow
+         0     0% 98.19%     4.88MB  0.73%  runtime.main
+
+915c10f4056ad898a1fa8636794098562be384dc-memory.cpu.txt
+Type: cpu
+Duration: 1.12s, Total samples = 4.68s (416.95%)
+Showing nodes accounting for 2.20s, 47.01% of 4.68s total
+Dropped 108 nodes (cum <= 0.02s)
+Showing top 40 nodes out of 107
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      2.62s 55.98%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0%     0%      2.62s 55.98%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string]
+         0     0%     0%      2.62s 55.98%  main.main.func2.1
+     0.02s  0.43%  0.43%      2.54s 54.27%  github.com/simon-jd/velaserve/internal/openai.readStream[go.shape.string].func2
+         0     0%  0.43%      2.26s 48.29%  encoding/json.Unmarshal (inline)
+         0     0%  0.43%      2.26s 48.29%  encoding/json/v2.Unmarshal
+         0     0%  0.43%      2.16s 46.15%  encoding/json/v2.unmarshalDecode
+     0.14s  2.99%  3.42%      1.77s 37.82%  encoding/json/v2.makeStructArshaler.func3
+         0     0%  3.42%      1.22s 26.07%  runtime.lock (partial-inline)
+         0     0%  3.42%      1.22s 26.07%  runtime.lock2
+         0     0%  3.42%      1.22s 26.07%  runtime.lockWithRank (inline)
+     0.01s  0.21%  3.63%      1.10s 23.50%  runtime.newstack
+         0     0%  3.63%      1.09s 23.29%  runtime.gopreempt_m (inline)
+         0     0%  3.63%      1.09s 23.29%  runtime.goschedImpl
+         0     0%  3.63%      1.09s 23.29%  runtime.morestack
+     0.03s  0.64%  4.27%      1.05s 22.44%  encoding/json/v2.makeSliceArshaler.func3
+         0     0%  4.27%      0.91s 19.44%  runtime.systemstack
+     0.91s 19.44% 23.72%      0.91s 19.44%  runtime.usleep
+         0     0% 23.72%      0.90s 19.23%  runtime.osyield (inline)
+         0     0% 23.72%      0.89s 19.02%  runtime.findRunnable
+         0     0% 23.72%      0.89s 19.02%  runtime.schedule
+         0     0% 23.72%      0.85s 18.16%  runtime.gcstopm
+     0.08s  1.71% 25.43%      0.53s 11.32%  encoding/json/jsontext.(*decoderState).consumeValue
+         0     0% 25.43%      0.45s  9.62%  runtime.(*mheap).alloc.func1
+     0.12s  2.56% 27.99%      0.43s  9.19%  encoding/json/jsontext.(*decoderState).ReadValue
+         0     0% 27.99%      0.43s  9.19%  runtime.(*mheap).allocSpan
+     0.41s  8.76% 36.75%      0.41s  8.76%  runtime.madvise
+         0     0% 36.75%      0.41s  8.76%  runtime.sysUsed (inline)
+         0     0% 36.75%      0.41s  8.76%  runtime.sysUsedOS (inline)
+         0     0% 36.75%      0.33s  7.05%  encoding/json/jsontext.(*decoderState).CheckNextValue
+         0     0% 36.75%      0.33s  7.05%  runtime.preemptM
+     0.33s  7.05% 43.80%      0.33s  7.05%  runtime.pthread_kill
+         0     0% 43.80%      0.33s  7.05%  runtime.signalM (inline)
+     0.03s  0.64% 44.44%      0.32s  6.84%  runtime.mapaccess1_faststr
+         0     0% 44.44%      0.31s  6.62%  runtime.preemptall
+         0     0% 44.44%      0.31s  6.62%  runtime.preemptone
+         0     0% 44.44%      0.30s  6.41%  runtime.gcStart.func2
+         0     0% 44.44%      0.30s  6.41%  runtime.stopTheWorldWithSema
+     0.10s  2.14% 46.58%      0.29s  6.20%  encoding/json/jsontext.(*decoderState).PeekKind
+     0.02s  0.43% 47.01%      0.29s  6.20%  encoding/json/jsontext.(*decoderState).consumeObject
+
+a281279eae3255d8837c1bd09905ab710c07262e-http.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 1670.01MB, 95.16% of 1754.97MB total
+Dropped 110 nodes (cum <= 8.77MB)
+      flat  flat%   sum%        cum   cum%
+ 1096.97MB 62.51% 62.51%  1631.01MB 92.94%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+  307.02MB 17.49% 80.00%   307.02MB 17.49%  reflect.growslice
+  216.01MB 12.31% 92.31%   534.04MB 30.43%  github.com/simon-jd/velaserve/internal/openai.ReadStream.func2
+   16.51MB  0.94% 93.25%    16.51MB  0.94%  net/textproto.MIMEHeader.Set (inline)
+      14MB   0.8% 94.05%    15.50MB  0.88%  net/textproto.readMIMEHeader
+    6.50MB  0.37% 94.42%       15MB  0.85%  net/http.(*persistConn).roundTrip
+       5MB  0.28% 94.70%       19MB  1.08%  net/http.(*persistConn).readLoop
+    2.50MB  0.14% 94.85%    16.01MB  0.91%  net/http.(*conn).readRequest
+       2MB  0.11% 94.96%       11MB  0.63%  net/http.readRequestLimit
+       2MB  0.11% 95.07%       14MB   0.8%  net/http.ReadResponse
+    0.50MB 0.028% 95.10%    27.50MB  1.57%  net/http.(*Transport).roundTrip
+    0.50MB 0.028% 95.13%  1685.52MB 96.04%  main.main.func2.1
+    0.50MB 0.028% 95.16%    41.01MB  2.34%  net/http.send
+         0     0% 95.16%   318.03MB 18.12%  encoding/json.Unmarshal (inline)
+         0     0% 95.16%   318.03MB 18.12%  encoding/json/v2.Unmarshal
+         0     0% 95.16%   314.53MB 17.92%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 95.16%   316.53MB 18.04%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 95.16%   316.53MB 18.04%  encoding/json/v2.unmarshalDecode
+         0     0% 95.16%    15.50MB  0.88%  main.main.func1
+         0     0% 95.16%    46.01MB  2.62%  net/http.(*Client).Do (inline)
+         0     0% 95.16%    53.01MB  3.02%  net/http.(*Client).Get
+         0     0% 95.16%    46.01MB  2.62%  net/http.(*Client).do
+         0     0% 95.16%    43.51MB  2.48%  net/http.(*Client).send
+         0     0% 95.16%    27.50MB  1.57%  net/http.(*Transport).RoundTrip
+         0     0% 95.16%    33.51MB  1.91%  net/http.(*conn).serve
+         0     0% 95.16%       14MB   0.8%  net/http.(*persistConn).readResponse
+         0     0% 95.16%    15.50MB  0.88%  net/http.HandlerFunc.ServeHTTP
+         0     0% 95.16%    16.51MB  0.94%  net/http.Header.Set (inline)
+         0     0% 95.16%    15.50MB  0.88%  net/http.serverHandler.ServeHTTP
+         0     0% 95.16%        9MB  0.51%  net/textproto.(*Reader).ReadMIMEHeader (inline)
+         0     0% 95.16%   307.02MB 17.49%  reflect.Value.Grow
+         0     0% 95.16%   307.02MB 17.49%  reflect.Value.grow
+
+a281279eae3255d8837c1bd09905ab710c07262e-http.cpu.txt
+Type: cpu
+Duration: 2.11s, Total samples = 9.23s (437.88%)
+Showing nodes accounting for 5.49s, 59.48% of 9.23s total
+Dropped 188 nodes (cum <= 0.05s)
+Showing top 40 nodes out of 148
+      flat  flat%   sum%        cum   cum%
+     0.01s  0.11%  0.11%      5.07s 54.93%  internal/poll.ignoringEINTRIO (inline)
+     5.06s 54.82% 54.93%      5.06s 54.82%  syscall.rawsyscalln
+         0     0% 54.93%      5.06s 54.82%  syscall.syscall
+         0     0% 54.93%      5.06s 54.82%  syscall.syscalln
+         0     0% 54.93%      3.99s 43.23%  bufio.(*Writer).Flush
+         0     0% 54.93%      3.99s 43.23%  internal/poll.(*FD).Write
+         0     0% 54.93%      3.99s 43.23%  net.(*conn).Write
+         0     0% 54.93%      3.99s 43.23%  net.(*netFD).Write
+         0     0% 54.93%      3.99s 43.23%  syscall.Write (inline)
+         0     0% 54.93%      3.99s 43.23%  syscall.write
+         0     0% 54.93%      3.78s 40.95%  main.main.func2.1
+     0.01s  0.11% 55.04%      3.57s 38.68%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0% 55.04%      2.95s 31.96%  net/http.(*persistConn).writeLoop
+         0     0% 55.04%      2.94s 31.85%  net/http.persistConnWriter.Write
+     0.02s  0.22% 55.25%      2.80s 30.34%  github.com/simon-jd/velaserve/internal/openai.ReadStream.func2
+         0     0% 55.25%      2.57s 27.84%  encoding/json.Unmarshal (inline)
+         0     0% 55.25%      2.57s 27.84%  encoding/json/v2.Unmarshal
+     0.01s  0.11% 55.36%      2.41s 26.11%  encoding/json/v2.unmarshalDecode
+     0.10s  1.08% 56.45%      1.89s 20.48%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 56.45%      1.34s 14.52%  net/http.(*conn).serve
+         0     0% 56.45%      1.08s 11.70%  internal/poll.(*FD).Read
+         0     0% 56.45%      1.08s 11.70%  net.(*conn).Read
+         0     0% 56.45%      1.08s 11.70%  net.(*netFD).Read
+         0     0% 56.45%      1.07s 11.59%  syscall.Read (inline)
+         0     0% 56.45%      1.07s 11.59%  syscall.read
+         0     0% 56.45%      1.05s 11.38%  net/http.checkConnErrorWriter.Write
+         0     0% 56.45%         1s 10.83%  main.main.func1
+         0     0% 56.45%         1s 10.83%  net/http.HandlerFunc.ServeHTTP
+         0     0% 56.45%         1s 10.83%  net/http.serverHandler.ServeHTTP
+     0.05s  0.54% 56.99%      0.98s 10.62%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 56.99%      0.98s 10.62%  net/http.(*chunkWriter).flush
+         0     0% 56.99%      0.98s 10.62%  net/http.(*response).Flush
+         0     0% 56.99%      0.98s 10.62%  net/http.(*response).FlushError
+         0     0% 56.99%      0.85s  9.21%  net/http.(*persistConn).Read
+     0.23s  2.49% 59.48%      0.75s  8.13%  encoding/json/jsontext.(*decoderState).consumeValue
+         0     0% 59.48%      0.73s  7.91%  net/http.(*body).Read
+         0     0% 59.48%      0.73s  7.91%  net/http.(*body).readLocked
+         0     0% 59.48%      0.73s  7.91%  net/http.(*bodyEOFSignal).Read
+         0     0% 59.48%      0.73s  7.91%  net/http.(*cancelTimerBody).Read
+         0     0% 59.48%      0.73s  7.91%  net/http/internal.(*chunkedReader).Read
+
+a281279eae3255d8837c1bd09905ab710c07262e-large.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 17.94GB, 99.14% of 18.10GB total
+Dropped 46 nodes (cum <= 0.09GB)
+      flat  flat%   sum%        cum   cum%
+   16.28GB 89.95% 89.95%    16.28GB 89.95%  encoding/json/v2.makeString
+    1.11GB  6.15% 96.10%    17.91GB 98.94%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+    0.33GB  1.83% 97.93%     0.33GB  1.83%  reflect.growslice
+    0.18GB  1.01% 98.93%    16.79GB 92.79%  github.com/simon-jd/velaserve/internal/openai.ReadStream.func2
+    0.04GB  0.21% 99.14%     0.19GB  1.03%  main.input
+         0     0% 99.14%    16.61GB 91.78%  encoding/json.Unmarshal (inline)
+         0     0% 99.14%    16.61GB 91.78%  encoding/json/v2.Unmarshal
+         0     0% 99.14%    16.61GB 91.78%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 99.14%    16.28GB 89.95%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 99.14%    16.61GB 91.78%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.14%    16.61GB 91.78%  encoding/json/v2.unmarshalDecode
+         0     0% 99.14%     0.19GB  1.04%  main.main
+         0     0% 99.14%    17.91GB 98.95%  main.main.func2.1
+         0     0% 99.14%     0.33GB  1.83%  reflect.Value.Grow
+         0     0% 99.14%     0.33GB  1.83%  reflect.Value.grow
+         0     0% 99.14%     0.19GB  1.04%  runtime.main
+
+a281279eae3255d8837c1bd09905ab710c07262e-large.cpu.txt
+Type: cpu
+Duration: 5.74s, Total samples = 27.22s (474.29%)
+Showing nodes accounting for 20.65s, 75.86% of 27.22s total
+Dropped 193 nodes (cum <= 0.14s)
+Showing top 40 nodes out of 96
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     22.74s 83.54%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0%     0%     22.74s 83.54%  main.main.func2.1
+     0.03s  0.11%  0.11%     21.40s 78.62%  github.com/simon-jd/velaserve/internal/openai.ReadStream.func2
+         0     0%  0.11%     20.68s 75.97%  encoding/json.Unmarshal (inline)
+     0.01s 0.037%  0.15%     20.68s 75.97%  encoding/json/v2.Unmarshal
+         0     0%  0.15%     20.50s 75.31%  encoding/json/v2.unmarshalDecode
+     0.30s  1.10%  1.25%     15.72s 57.75%  encoding/json/jsontext.(*decoderState).consumeValue
+    14.90s 54.74% 55.99%     15.06s 55.33%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)
+     0.23s  0.84% 56.83%     12.27s 45.08%  encoding/json/v2.makeStructArshaler.func3
+     0.07s  0.26% 57.09%     10.98s 40.34%  encoding/json/v2.makeSliceArshaler.func3
+     0.01s 0.037% 57.13%      9.34s 34.31%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 57.13%      8.15s 29.94%  encoding/json/jsontext.(*decoderState).CheckNextValue
+     0.08s  0.29% 57.42%      8.12s 29.83%  encoding/json/jsontext.(*decoderState).consumeObject
+     0.18s  0.66% 58.08%      7.87s 28.91%  encoding/json/jsontext.(*decoderState).ReadValue
+     0.01s 0.037% 58.12%      7.83s 28.77%  encoding/json/jsontext.(*decoderState).consumeArray
+     0.01s 0.037% 58.16%      3.46s 12.71%  runtime.systemstack
+     0.02s 0.073% 58.23%      2.84s 10.43%  runtime.lock2
+         0     0% 58.23%      2.84s 10.43%  runtime.lockWithRank (inline)
+         0     0% 58.23%      2.77s 10.18%  runtime.lock (partial-inline)
+     2.12s  7.79% 66.02%      2.12s  7.79%  runtime.usleep
+         0     0% 66.02%      2.11s  7.75%  runtime.osyield (inline)
+     0.01s 0.037% 66.05%      2.06s  7.57%  encoding/json/v2.makeString
+     0.02s 0.073% 66.13%      2.05s  7.53%  runtime.slicebytetostring
+         0     0% 66.13%      1.72s  6.32%  runtime.(*mheap).freeSpan.func1
+     1.50s  5.51% 71.64%      1.50s  5.51%  runtime.memmove
+     0.01s 0.037% 71.68%      1.47s  5.40%  runtime.mallocgc
+     0.02s 0.073% 71.75%      1.32s  4.85%  runtime.mallocgcSmallNoscan
+         0     0% 71.75%      1.20s  4.41%  runtime.(*mheap).alloc.func1
+         0     0% 71.75%      1.09s  4.00%  runtime.(*mheap).allocSpan
+     0.05s  0.18% 71.93%      1.06s  3.89%  bufio.(*Scanner).Scan
+     0.01s 0.037% 71.97%      1.06s  3.89%  runtime.(*mcache).nextFree
+     0.05s  0.18% 72.15%      1.01s  3.71%  runtime.(*mcache).refill
+     0.94s  3.45% 75.61%      0.94s  3.45%  runtime.madvise
+         0     0% 75.61%      0.91s  3.34%  runtime.sysUsed (inline)
+         0     0% 75.61%      0.91s  3.34%  runtime.sysUsedOS (inline)
+     0.04s  0.15% 75.75%      0.89s  3.27%  runtime.(*mcentral).cacheSpan
+         0     0% 75.75%      0.81s  2.98%  runtime.findRunnable
+         0     0% 75.75%      0.81s  2.98%  runtime.schedule
+     0.02s 0.073% 75.83%      0.74s  2.72%  runtime.newstack
+     0.01s 0.037% 75.86%      0.72s  2.65%  runtime.gcstopm
+
+a281279eae3255d8837c1bd09905ab710c07262e-memory.cpu.alloc.txt
+Type: alloc_space
+Showing nodes accounting for 1669.09MB, 99.36% of 1679.91MB total
+Dropped 37 nodes (cum <= 8.40MB)
+      flat  flat%   sum%        cum   cum%
+ 1134.05MB 67.51% 67.51%  1670.59MB 99.45%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+  324.02MB 19.29% 86.79%   324.02MB 19.29%  reflect.growslice
+  199.01MB 11.85% 98.64%   536.54MB 31.94%  github.com/simon-jd/velaserve/internal/openai.ReadStream.func2
+      10MB   0.6% 99.24%       10MB   0.6%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    2.01MB  0.12% 99.36%    12.01MB  0.71%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 99.36%   337.53MB 20.09%  encoding/json.Unmarshal (inline)
+         0     0% 99.36%       10MB   0.6%  encoding/json/internal/jsonwire.AppendUnquote
+         0     0% 99.36%       10MB   0.6%  encoding/json/internal/jsonwire.UnquoteMayCopy
+         0     0% 99.36%   337.53MB 20.09%  encoding/json/v2.Unmarshal
+         0     0% 99.36%   336.03MB 20.00%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 99.36%   337.03MB 20.06%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.36%   337.03MB 20.06%  encoding/json/v2.unmarshalDecode
+         0     0% 99.36%  1673.09MB 99.59%  main.main.func2.1
+         0     0% 99.36%   324.02MB 19.29%  reflect.Value.Grow
+         0     0% 99.36%   324.02MB 19.29%  reflect.Value.grow
+
+a281279eae3255d8837c1bd09905ab710c07262e-memory.cpu.txt
+Type: cpu
+Duration: 1.24s, Total samples = 5.32s (428.10%)
+Showing nodes accounting for 3.01s, 56.58% of 5.32s total
+Dropped 91 nodes (cum <= 0.03s)
+Showing top 40 nodes out of 111
+      flat  flat%   sum%        cum   cum%
+     0.02s  0.38%  0.38%      2.68s 50.38%  github.com/simon-jd/velaserve/internal/openai.ReadStream
+         0     0%  0.38%      2.68s 50.38%  main.main.func2.1
+     0.01s  0.19%  0.56%      2.50s 46.99%  github.com/simon-jd/velaserve/internal/openai.ReadStream.func2
+         0     0%  0.56%      2.33s 43.80%  encoding/json.Unmarshal (inline)
+         0     0%  0.56%      2.33s 43.80%  encoding/json/v2.Unmarshal
+     0.01s  0.19%  0.75%      2.24s 42.11%  encoding/json/v2.unmarshalDecode
+     0.14s  2.63%  3.38%      1.80s 33.83%  encoding/json/v2.makeStructArshaler.func3
+         0     0%  3.38%      1.70s 31.95%  runtime.lock (partial-inline)
+     0.01s  0.19%  3.57%      1.70s 31.95%  runtime.lock2
+         0     0%  3.57%      1.70s 31.95%  runtime.lockWithRank (inline)
+         0     0%  3.57%      1.56s 29.32%  runtime.gopreempt_m (inline)
+     0.01s  0.19%  3.76%      1.56s 29.32%  runtime.goschedImpl
+         0     0%  3.76%      1.56s 29.32%  runtime.newstack
+         0     0%  3.76%      1.55s 29.14%  runtime.morestack
+     1.19s 22.37% 26.13%      1.19s 22.37%  runtime.usleep
+         0     0% 26.13%      1.18s 22.18%  runtime.osyield (inline)
+     0.02s  0.38% 26.50%      1.01s 18.98%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 26.50%      1.01s 18.98%  runtime.findRunnable
+         0     0% 26.50%      1.01s 18.98%  runtime.schedule
+         0     0% 26.50%      0.99s 18.61%  runtime.systemstack
+         0     0% 26.50%      0.97s 18.23%  runtime.gcstopm
+     0.12s  2.26% 28.76%      0.62s 11.65%  encoding/json/jsontext.(*decoderState).consumeValue
+         0     0% 28.76%      0.52s  9.77%  runtime.(*mheap).alloc.func1
+         0     0% 28.76%      0.51s  9.59%  runtime.(*mheap).allocSpan
+     0.47s  8.83% 37.59%      0.47s  8.83%  runtime.madvise
+         0     0% 37.59%      0.47s  8.83%  runtime.sysUsed (inline)
+         0     0% 37.59%      0.47s  8.83%  runtime.sysUsedOS (inline)
+         0     0% 37.59%      0.45s  8.46%  runtime.procyield (inline)
+     0.45s  8.46% 46.05%      0.45s  8.46%  runtime.procyieldAsm
+     0.12s  2.26% 48.31%      0.43s  8.08%  encoding/json/jsontext.(*decoderState).ReadValue
+     0.02s  0.38% 48.68%      0.36s  6.77%  encoding/json/jsontext.(*Decoder).SkipValue
+         0     0% 48.68%      0.35s  6.58%  encoding/json/jsontext.(*decoderState).CheckNextValue
+     0.02s  0.38% 49.06%      0.34s  6.39%  encoding/json/jsontext.(*decoderState).SkipValue
+     0.06s  1.13% 50.19%      0.34s  6.39%  encoding/json/jsontext.(*decoderState).consumeObject
+         0     0% 50.19%      0.34s  6.39%  runtime.preemptM
+     0.34s  6.39% 56.58%      0.34s  6.39%  runtime.pthread_kill
+         0     0% 56.58%      0.34s  6.39%  runtime.signalM (inline)
+         0     0% 56.58%      0.33s  6.20%  runtime.preemptone
+         0     0% 56.58%      0.31s  5.83%  runtime.preemptall
+         0     0% 56.58%      0.30s  5.64%  runtime.wakep
