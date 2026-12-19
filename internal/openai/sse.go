@@ -74,7 +74,13 @@ func readStream[T ~string](reader io.Reader, options StreamOptions) (result Stre
 	scanner := bufio.NewScanner(reader)
 	// MaxEventBytes limits data payload, excluding "data: " and CRLF.
 	maxLineBytes := options.MaxEventBytes + 8
-	scanner.Buffer(make([]byte, min(64*1024, maxLineBytes)), maxLineBytes)
+	// Most measurement deltas fit within a page. Grow on demand up to
+	// the same framing limit without changing full-text read granularity.
+	initial := 64 * 1024
+	if options.DiscardText {
+		initial = 4096
+	}
+	scanner.Buffer(make([]byte, min(initial, maxLineBytes)), maxLineBytes)
 	payload := make([]byte, 0, 4096)
 	dataLines := 0
 	eventBytes := 0

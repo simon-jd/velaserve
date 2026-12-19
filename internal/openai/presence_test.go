@@ -59,3 +59,23 @@ func TestMeasurementStoresPresenceOnly(t *testing.T) {
 		t.Fatal("content copied or missing")
 	}
 }
+
+type recordingReader struct {
+	*strings.Reader
+	first int
+}
+
+func (r *recordingReader) Read(b []byte) (int, error) {
+	if r.first == 0 {
+		r.first = len(b)
+	}
+	return r.Reader.Read(b)
+}
+func TestMeasurementGrowsFromSmallInitialBuffer(t *testing.T) {
+	body := "data: {\"choices\":[{\"delta\":{\"content\":\"" + strings.Repeat("A", 512<<10) + "\"}}]}\n\n" + measuredPrefix + "data: [DONE]\n\n"
+	r := &recordingReader{Reader: strings.NewReader(body)}
+	got, err := ReadStream(r, StreamOptions{StartedAt: time.Now(), DiscardText: true})
+	if err != nil || got.OutputTokens != 2 || got.Text != "" || r.first > 4096 {
+		t.Fatalf("first read %d, result %+v, err %v", r.first, got, err)
+	}
+}
